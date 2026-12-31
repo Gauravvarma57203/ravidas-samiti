@@ -115,7 +115,6 @@ export const PEOPLE: { photo: string; name: Text; pos?: string; href?: string }[
   { photo: "ambedkar-portrait", href: "dr-ambedkar", name: t("डॉ. अम्बेडकर जी", "Dr. Ambedkar"), pos: "50% 0" },
   { photo: "ramanand", href: "sants", name: t("संत रामानन्द जी", "Sant Ramanand Ji"), pos: "50% 0" },
   { photo: "sant-white", name: t("नाम की पुष्टि बाकी", "Name to be confirmed"), pos: "42% 0" },
-  { photo: "sevak", name: t("नाम की पुष्टि बाकी", "Name to be confirmed"), pos: "50% 0" },
 ];
 
 export const TEMPLES: { photo: string; name: Text }[] = [
