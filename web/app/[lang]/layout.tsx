@@ -12,7 +12,7 @@ import { ADDRESS, FOOTER, isLang, NAME, NAV, PHONE } from "@/lib/content";
 
 type Props = { children: ReactNode; params: Promise<{ lang: string }> };
 
-export const viewport: Viewport = { themeColor: "#0e0b0a" };
+export const viewport: Viewport = { themeColor: "#171c57" };
 // Every page is made fresh, because the script code in proxy.ts changes on each visit.
 export const dynamic = "force-dynamic";
 export const dynamicParams = false;

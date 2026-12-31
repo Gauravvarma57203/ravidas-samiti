@@ -4,7 +4,7 @@ import type { CardData } from "@/lib/cards";
 import { NAME, type Lang } from "@/lib/content";
 
 // Bank-card size (85.6 x 54 mm) at 20 dots per mm. Drawn in the browser so that Hindi letters join correctly in the saved picture.
-const W = 1712, H = 1080, INK = "#0e0b0a", GOLD = "#f26a1b", FRAME = "#c9a25e", IVORY = "#f7f1e8", PALE = "#cfc4b6";
+const W = 1712, H = 1080, INK = "#171c57", GOLD = "#f6ac1c", FRAME = "#f6ac1c", IVORY = "#ffffff", PALE = "#dfe1f8";
 const TITLE = "'Rozha One', serif", BODY = "'Anek Devanagari Variable', sans-serif";
 const ARCH = "M0 1V.4C0 .34 .05 .3 .1 .3C.09 .23 .16 .17 .24 .18C.24 .11 .33 .07 .41 .09C.44 .05 .48 .04 .5 0C.52 .04 .56 .05 .59 .09C.67 .07 .76 .11 .76 .18C.84 .17 .91 .23 .9 .3C.95 .3 1 .34 1 .4V1Z";
 

@@ -23,7 +23,7 @@ Anyone can visit and learn about the samiti. No login.
 | No. | Item | Status | Notes |
 |---|---|---|---|
 | 1.1 | Project setup: code, database, Hindi fonts, test site | ✅ | Website and database run in Docker |
-| 1.2 | Design: colours, logo, header, dropdown menus, footer, mobile layout | ✅ | Final: black, ivory and saffron, chosen 22 December 2026. No green or navy anywhere in the site. Emblem redrawn from the client's mockup; original logo still needed |
+| 1.2 | Design: colours, logo, header, dropdown menus, footer, mobile layout | ✅ | Deep blue, white and gold (design 1 colours), asked for by the client on 31 December 2026. No green anywhere. The earlier saffron version is saved on GitHub as `design-saffron`. Emblem redrawn from the client's mockup; original logo still needed |
 | 1.3 | Home page: banner, news, events, Join and Donate buttons | 👀 | News, events and Support us button added. News and events appear once added in the admin |
 | 1.4 | About: history, gotra search, culture, bye-laws PDF | 👀 | Draft text ready. Samiti to supply local history, gotra list and bye-laws PDF; gotra search starts when the list is added |
 | 1.5 | हमारे महापुरुष: dropdown and biography pages | ✅ | Drafts ready. Samiti must approve the text; Sant Kashi Dass Ji's details and other mahapurush still needed |

@@ -1,0 +1,39 @@
+# The blue design, in its own container at http://localhost:3002. The main website keeps port 3000.
+# It uses the main website's database, so both show the same data and the same logins work. Start the main website first.
+name: ravidas-samiti-blue
+
+services:
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:3002:3000"
+    environment:
+      DATABASE_URL: postgres://samiti_web:${WEB_DB_PASSWORD:?Set WEB_DB_PASSWORD in .env}@db:5432/samiti
+      SITE_URL: ${SITE_URL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      PAY_DEMO: ${PAY_DEMO:-}
+      VOTE_DEMO: ${VOTE_DEMO:-}
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 200
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=1000,gid=1000,size=256m
+    mem_limit: 1g
+    networks: [default, data]
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      start_interval: 1s
+
+networks:
+  data:
+    external: true
+    name: ravidas-samiti_data
