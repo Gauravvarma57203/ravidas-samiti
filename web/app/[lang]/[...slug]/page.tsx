@@ -98,6 +98,12 @@ async function extra(key: string, lang: Lang): Promise<ReactNode> {
       </ul>
     );
   }
+  if (key === "about") return (
+    <section className="part"><h2>{t("आपका स्वागत है", "You are welcome")}</h2><div className="welcome">
+      <div className="arch"><div><Image src="/photos/sevak.jpg" alt={t("समिति की ओर से हाथ जोड़कर अभिवादन", "A greeting with folded hands from the samiti")} fill sizes="260px" style={{ objectPosition: "50% 0" }} /></div></div>
+      <div><p>{t("समिति के कार्यालय, गुरु रविदास धाम, सागर में हर परिवार का स्वागत है। अपनी बात कहने, जुड़ने या मदद मांगने के लिए आइए।", "Every family is welcome at the samiti's office, Guru Ravidas Dham, Sagar. Come to talk to us, to join, or to ask for help.")}</p><p><Link href={`/${lang}/contact`}>{t("पता और फोन नंबर", "Address and phone number")}</Link></p></div>
+    </div></section>
+  );
   if (key === "donate") return <Donate lang={lang} />;
   if (key === "guru-ghar/sanskar") return <RateCard lang={lang} />;
   if (key === "guru-ghar/properties") return <Halls lang={lang} />;

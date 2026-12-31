@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchMask } from "@/components/Arch";
 import Posts from "@/components/Posts";
-import { ADDRESS, isLang, NAME, PEOPLE, PHONE, SANTS, STAGES, TEMPLES } from "@/lib/content";
+import { ADDRESS, isLang, NAME, PEOPLE, PHONE, SANTS, STAGES } from "@/lib/content";
 import { liveCounts } from "@/lib/report";
 import { news, upcoming } from "@/lib/store";
 
@@ -70,16 +70,15 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 <p className="note"><Link href={`/${lang}/register/family`}>{t("परिवार का पंजीयन करें", "Register your family")}</Link>. {t("मदद के लिए फोन करें:", "For help, call:")} <a href={`tel:+91${PHONE}`}>{PHONE}</a></p>
       </section>
 
-      <section className="path">
-        <figure>
-          <Image src={`/photos/${TEMPLES[0].photo}.jpg`} alt="" fill sizes="(max-width:800px) 100vw, 45vw" />
-          <figcaption>{TEMPLES[0].name[lang]}</figcaption>
-        </figure>
-        <div>
-          <h2 className="rise">{t("जन्म से अंतिम यात्रा तक, समाज साथ है", "From birth to the last journey, together")}</h2>
-          <ol>{STAGES.map((s) => <li key={s.name.en} className="rise"><h3>{s.name[lang]}</h3><p>{s.body[lang]}</p></li>)}</ol>
-          <Link className="more" href={`/${lang}/guru-ghar/sanskar`}>{t("सभी सेवाओं की जानकारी", "See all the services")}</Link>
+      <section className="life">
+        <h2 className="rise">{t("जन्म से अंतिम यात्रा तक, समाज साथ है", "From birth to the last journey, together")}</h2>
+        <div className="sky">
+          {/* The sun's path: across on a wide screen, down the page on a phone. The suns sit on the same curve in home.css. */}
+          <svg className="across" viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 100Q400 -100 750 100" /></svg>
+          <svg className="down" viewBox="0 0 100 800" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50Q200 400 0 750" /></svg>
+          <ol>{STAGES.map((s) => <li key={s.name.en}><i aria-hidden="true" /><div><h3>{s.name[lang]}</h3><p>{s.body[lang]}</p></div></li>)}</ol>
         </div>
+        <Link className="more" href={`/${lang}/guru-ghar/sanskar`}>{t("सभी सेवाओं की जानकारी", "See all the services")}</Link>
       </section>
 
       {(soon.length > 0 || latest.length > 0) && (

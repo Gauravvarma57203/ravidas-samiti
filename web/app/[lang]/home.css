@@ -1,5 +1,5 @@
 /* Home page: warm black, ivory, one saffron accent; soft gold for thin lines only. */
-.home{--ink:#0e0b0a;--gold:#f26a1b;--line:#c9a25e;--ivory:#f7f1e8;--mute:#b9ada0;background:var(--ink);color:var(--ivory)}
+.home{--ink:#0e0b0a;--gold:#f26a1b;--line:#c9a25e;--ivory:#f7f1e8;--day:#b84a12,#a33a14 24%,#7a2a14 48%,#3d1a10 74%,#0e0b0a;--moon:#e9dfd0;--mute:#b9ada0;background:var(--ink);color:var(--ivory)}
 .home>section{padding:clamp(88px,12vw,190px) var(--g)}
 .home h2{font-size:clamp(38px,5.6vw,88px);line-height:1.22;max-width:14em}
 .home .btn:hover{background:#ff8138}.home .btn.line{background:none;color:var(--ivory);box-shadow:inset 0 0 0 1.5px var(--ivory)}.home .btn.line:hover{background:var(--ivory);color:var(--ink)}
@@ -16,7 +16,7 @@
 .home>.shabd{min-height:88svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(32px,4vw,60px)}
 .shabd blockquote{font-size:clamp(35px,7.2vw,122px);line-height:1.4}.shabd p{font-size:clamp(21px,2vw,30px);line-height:1.5;max-width:26em}.shabd .src{font-size:17px;color:var(--mute);margin-top:12px}
 
-.guides .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.8vw,30px);margin-top:clamp(40px,5vw,80px)}
+.guides .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,30px);margin-top:clamp(40px,5vw,80px)}
 .guides .row a{text-decoration:none;display:block}.guides .row p{margin-top:16px;font-size:clamp(17px,1.35vw,21px);line-height:1.35;font-weight:600}
 .guides .arch{aspect-ratio:5/7.4;background:var(--line);padding:2px 2px 0}.guides .row li{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .guides .row li.soon p{color:var(--mute);font-weight:500}
@@ -29,10 +29,15 @@
 .count ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 4vw;margin-top:clamp(48px,6vw,96px)}.count li{border-top:2px solid var(--ink);padding-top:20px}.count li h3{font-size:clamp(22px,1.8vw,28px)}.count li p{margin-top:8px}
 .count .note{font-weight:600;font-size:19px;margin-top:48px}
 
-.home>.path{display:grid;grid-template-columns:5fr 6fr;gap:0 7vw;padding:0}.path figure{position:sticky;top:0;height:100svh}.path img{object-fit:cover;filter:brightness(.86) saturate(.9)}
-.path figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0e0b0ae0,#0e0b0a00 26%)}.path figcaption{position:absolute;z-index:1;left:var(--g);right:20px;bottom:24px;font-size:16px}
-.path>div{padding:clamp(88px,10vw,160px) var(--g) clamp(88px,10vw,160px) 0}.path h2{font-size:clamp(36px,4.3vw,68px)}
-.path ol{margin-top:clamp(36px,4vw,64px)}.path li{padding:22px 0;border-top:1px solid #c9a25e59}.path h3{font:400 clamp(28px,2.7vw,44px)/1.3 var(--disp)}.path li p{font-size:19px;color:#d8cdbf}
+/* Life as one day: eight suns on a curve from sunrise to sunset */
+.life{--h:clamp(170px,17vw,290px);overflow:clip;background:linear-gradient(90deg,var(--day))}
+.life .sky{position:relative;margin:clamp(24px,3vw,48px) -2vw 0}
+.life svg{position:absolute;overflow:visible}.life path{fill:none;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.life .across{left:0;top:26px;width:100%;height:var(--h)}.life .down{display:none}
+.life ol{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}.life li{--sun:#ffe3a3;margin-top:calc(var(--h)*var(--y,0));padding:0 8px;text-align:center}
+.life i{display:block;width:52px;height:52px;margin:0 auto 24px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 9px color-mix(in srgb,var(--sun) 28%,transparent)}
+.life li:nth-child(1){--y:1}.life li:nth-child(2){--y:.51}.life li:nth-child(3){--y:.184}.life li:nth-child(4),.life li:nth-child(5){--y:.02}.life li:nth-child(6){--y:.184}.life li:nth-child(7){--y:.51}.life li:nth-child(8){--y:1;--sun:var(--moon)}
+.life h3{font:400 clamp(24px,2vw,34px)/1.3 var(--disp)}.life li p{margin-top:4px;font-size:clamp(16px,1.05vw,18px);line-height:1.45;text-wrap:balance}
 
 .home>.work{display:grid;grid-template-columns:1fr auto;gap:28px 6vw;align-items:end;background:#1b1512}.work p{font-size:clamp(20px,1.8vw,26px);margin-top:18px;max-width:28em}
 .call{display:grid;grid-template-columns:3fr 2fr;gap:40px 6vw;align-items:end}.call .num{display:block;font:400 clamp(50px,9.4vw,158px)/1.05 var(--disp);text-decoration:none;margin-top:24px}.call .num:hover{color:#b8430a}.call h2{font-size:clamp(26px,2.4vw,38px)}.call address{font-size:20px;max-width:24em}.call p{margin-top:12px;font-weight:600}
@@ -45,7 +50,13 @@ html[lang=en] .opening h1{font-size:clamp(42px,5.5vw,92px)}
  .home>.opening{min-height:0;padding-top:0}.opening .photo{position:relative;inset:auto;margin:0 calc(var(--g)*-1);height:min(62svh,560px)}.opening .photo img{object-position:86% 74%}
  .opening .photo::after{background:linear-gradient(#0e0b0ad9,#0e0b0a00 26%),linear-gradient(0deg,#0e0b0a,#0e0b0a00 42%)}.opening h1{margin-top:-44px}.opening .where{position:static;order:9;margin-top:36px}
  .guides .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding:0 var(--g) 12px;scroll-padding-inline:var(--g)}.guides .row li{flex:0 0 66vw;max-width:300px;scroll-snap-align:start}
- .names{columns:1}.count ol,.home>.path,.home>.work,.call{grid-template-columns:minmax(0,1fr)}.path figure{position:relative;height:110vw}.path>div{padding:56px var(--g) 88px}
+ .names{columns:1}.count ol,.home>.work,.call{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:1000px){
+ .life{background:linear-gradient(var(--day))}
+ .life .sky{margin:28px 0 0}.life .across{display:none}.life .down{display:block;left:18px;top:0;width:72px;height:100%}
+ .life ol{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}.life li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:20px;align-items:center;margin:0;padding:13px 0 13px calc(72px*(1 - var(--y,0)));text-align:left}
+ .life i{width:36px;height:36px;margin:0;box-shadow:0 0 0 6px color-mix(in srgb,var(--sun) 28%,transparent)}
 }
 @media(hover:hover){.guides .row li:has(a):hover{transform:scale(1.07)}.guides .row a:hover p{color:var(--gold)}}
 @media(prefers-reduced-motion:no-preference){
