@@ -1,0 +1,95 @@
+name: ravidas-samiti
+
+x-safe: &safe
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  pids_limit: 200
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  web:
+    <<: *safe
+    build: ./web
+    # Only this computer can open it. On a live server an HTTPS proxy stands in front (see SAFETY.md).
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: postgres://samiti_web:${WEB_DB_PASSWORD:?Set WEB_DB_PASSWORD in .env}@db:5432/samiti
+      # The public address, such as https://example.org. Until it is set, ID cards are stamped as samples.
+      SITE_URL: ${SITE_URL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      # Online payments. Empty means online payment stays off. Receipts for money taken at the office always work.
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+      # 1 shows a practice payment page. It is ignored once SITE_URL or real keys are set.
+      PAY_DEMO: ${PAY_DEMO:-}
+      # 1 allows a practice vote. It is ignored once SITE_URL is set: real online voting needs an independent security audit first.
+      VOTE_DEMO: ${VOTE_DEMO:-}
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=1000,gid=1000,size=256m
+    mem_limit: 1g
+    networks: [default, data]
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      start_interval: 1s
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # No ports here on purpose, and its network has no internet: only web and backup can reach the database.
+  db:
+    <<: *safe
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: samiti
+      POSTGRES_DB: samiti
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      WEB_DB_PASSWORD: ${WEB_DB_PASSWORD:?Set WEB_DB_PASSWORD in .env}
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    mem_limit: 1g
+    networks: [data]
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/web-role.sh:/docker-entrypoint-initdb.d/web-role.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U samiti -d samiti"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # One encrypted backup a day, kept for 30 days.
+  backup:
+    <<: *safe
+    build: ./backup
+    environment:
+      TZ: Asia/Kolkata
+      PGHOST: db
+      PGUSER: samiti
+      PGPASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      BACKUP_KEY: ${BACKUP_KEY:?Set BACKUP_KEY in .env}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_add: [DAC_OVERRIDE]
+    mem_limit: 256m
+    networks: [data]
+    volumes:
+      - ${BACKUP_DIR:-./backups}:/backups
+    depends_on:
+      web:
+        condition: service_healthy
+
+networks:
+  data:
+    internal: true
+
+volumes:
+  db-data:
