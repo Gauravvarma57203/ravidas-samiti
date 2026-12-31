@@ -119,7 +119,7 @@ The larger long-term services.
 | Item | Needed for | Status |
 |---|---|---|
 | Original logo file and high-resolution photos | Phase 1 | ⛔ Small WhatsApp copies received |
-| Names of the sant in white and the person in the green vest | Phase 1 | ⛔ |
+| Name of the sant in white, and the name and post of the person whose photo is on the About page | Phase 1 | ⛔ |
 | History, biographies and committee names | Phase 1 | ⛔ |
 | Domain name, email and registration number | Phase 1 | ⛔ |
 | Hindi only, or Hindi and English | Phase 1 | ✅ Both |

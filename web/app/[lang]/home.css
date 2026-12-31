@@ -23,7 +23,7 @@
 .guides .halo>div{background:radial-gradient(circle at 48% 46%,#ffe6b0 0,#f9bb45 34%,#dd8a14 72%,#a2600c)}
 .guides .halo img{height:auto!important;aspect-ratio:312/251;top:auto!important;bottom:0;width:128%!important;max-width:none;left:-13%!important;mix-blend-mode:multiply}
 .names{margin-top:clamp(64px,7vw,110px);columns:2;column-gap:6vw}.names li{break-inside:avoid;padding:15px 0;border-top:1px solid #f6ac1c59;font-size:clamp(18px,1.45vw,22px);line-height:1.4}
-.home .more{margin-top:40px;color:var(--gold)}.home .light .more{color:inherit}
+.home .more{margin-top:40px;color:var(--gold)}.home .light .more,.home .life .more{color:inherit}
 
 .count>p{font-size:clamp(20px,1.8vw,27px);line-height:1.55;max-width:30em;margin-top:28px}
 .count ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 4vw;margin-top:clamp(48px,6vw,96px)}.count li{border-top:2px solid var(--ink);padding-top:20px}.count li h3{font-size:clamp(22px,1.8vw,28px)}.count li p{margin-top:8px}
